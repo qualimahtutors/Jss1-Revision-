@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSS1 Second Term Examination Revision | Qualimah Tutoring Services</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #d4af37; 
+            --success-color: #27ae60;
+            --error-color: #e74c3c;
+            --bg-color: #f8f9fa;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg-color); margin: 0; padding-top: 80px; }
+        
+        .header {
+            position: fixed; top: 0; width: 100%; background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000;
+            padding: 10px 0;
+        }
+        .header-content { max-width: 800px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        
+        .timer-box { font-size: 1.2rem; font-weight: bold; color: var(--error-color); transition: 0.3s; }
+        .timer-urgent { transform: scale(1.2); text-shadow: 0 0 5px red; }
+        
+        .progress-container { width: 100%; background: #eee; height: 10px; position: fixed; top: 75px; }
+        #progressBar { width: 0%; height: 100%; background: var(--success-color); transition: 0.3s; }
+
+        .container { max-width: 800px; margin: 20px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        
+        .instructions { background: #fff3cd; border: 1px solid #ffeeba; padding: 20px; border-radius: 8px; margin-bottom: 25px; color: #856404; }
+
+        .student-info { margin-bottom: 25px; background: #eef2f3; padding: 15px; border-radius: 5px; }
+        .student-info label { display: block; font-weight: bold; margin-bottom: 5px; color: var(--primary-color); }
+        .student-info input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; box-sizing: border-box; }
+
+        .topic-header { background: var(--primary-color); color: white; padding: 10px 15px; border-radius: 5px; margin: 30px 0 15px 0; font-size: 1rem; }
+        
+        .question-card { margin-bottom: 20px; padding: 15px; border-bottom: 1px solid #eee; border-radius: 5px; }
+        .question-card.correct { background: #d4edda; border-left: 5px solid var(--success-color); }
+        .question-card.wrong { background: #f8d7da; border-left: 5px solid var(--error-color); }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .option-btn { padding: 10px; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; background: white; transition: 0.2s; text-align: left; }
+        .option-btn.selected { background: #3498db; color: white; border-color: #3498db; }
+
+        #certificate {
+            display: none; margin-top: 50px; padding: 30px 50px 50px 50px;
+            border: 15px double var(--accent-color); text-align: center;
+            background: #fff; color: #333; -webkit-print-color-adjust: exact;
+        }
+        .cert-logo { max-width: 100px; height: 100px; margin-bottom: 10px; object-fit: contain; border: 2px dashed #ccc; background: #f9f9f9; color: #ccc; line-height: 100px; font-size: 0.8rem; display: inline-block; }
+        .academy-name { font-size: 2.2rem; font-weight: bold; color: var(--primary-color); text-transform: uppercase; margin: 10px 0; }
+        .cert-name { font-size: 2.2rem; font-weight: bold; color: #2c3e50; text-decoration: underline; margin: 15px 0; }
+        .cert-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 60px; padding: 0 40px; }
+        .signature-line { border-top: 2px solid #333; width: 220px; padding-top: 8px; font-weight: bold; }
+
+        .controls { text-align: center; margin: 40px 0; display: flex; gap: 15px; justify-content: center; }
+        button { padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-submit { background: var(--success-color); color: white; }
+        .btn-pdf { background: #e67e22; color: white; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certificate, #certificate * { visibility: visible; }
+            #certificate { position: absolute; left: 0; top: 0; width: 100%; border: 15px double var(--accent-color) !important; padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <div><strong>QUALIMAH TUTORING SERVICES</strong></div>
+        <div class="timer-box" id="timerContainer">⏳ <span id="time">15:00</span></div>
+    </div>
+</div>
+
+<div class="progress-container"><div id="progressBar"></div></div>
+
+<div class="container">
+    <h2 style="text-align:center;">JSS1 Second Term Examination Revision</h2>
+    
+    <div class="instructions">
+        <h3 style="margin-top: 0; color: #664d03;">📝 Instructions for Students</h3>
+        <ul style="padding-left: 20px; line-height: 1.6;">
+            <li><strong>Time Limit:</strong> You have 15 minutes to complete this assessment.</li>
+            <li><strong>Auto-Submit:</strong> If the timer reaches zero, your answers will be graded automatically.</li>
+            <li><strong>Submission:</strong> When you click "Submit," your email app will open. You <strong>must click "Send"</strong> to ensure your results reach Mr. Quadri.</li>
+            <li><strong>Certificate:</strong> A score of 10/20 or higher generates a certificate you can save as a PDF.</li>
+        </ul>
+    </div>
+
+    <div class="student-info">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div>
+                <label for="studentName">STUDENT NAME:</label>
+                <input type="text" id="studentName" placeholder="Enter Full Name">
+            </div>
+            <div>
+                <label for="parentEmail">PARENT'S EMAIL:</label>
+                <input type="email" id="parentEmail" placeholder="example@mail.com">
+            </div>
+        </div>
+    </div>
+
+    <hr>
+    <div id="quiz-body"></div>
+
+    <div class="controls">
+        <button id="submitBtn" class="btn-submit" onclick="gradeQuiz()">Submit & Review</button>
+        <button class="btn-pdf" onclick="window.print()">Save Certificate (PDF)</button>
+    </div>
+
+    <div id="certificate">
+        <img src="logo.png" alt="[LOGO]" class="cert-logo">
+        <p>This is to certify that</p>
+        <h1 class="academy-name">Qualimah Tutoring Services</h1>
+        <h2 style="font-style:italic; color:#555;">Certificate of Achievement</h2>
+        <p>Presented to</p>
+        <p class="cert-name" id="certNameDisplay">[Student Name]</p>
+        <p>For successfully completing the</p>
+        <p><strong>JSS1 Second Term Examination Revision</strong></p>
+        
+        <div id="perfectScoreMsg" style="display:none; color:#b8860b; font-weight:bold; margin:15px 0;">
+            🌟 DISTINCTION 🌟<br>
+            "Excellent work! Your mastery is truly inspiring."
+        </div>
+
+        <p style="font-size: 1.3rem;">Score: <span id="certScoreDisplay" style="color:var(--success-color); font-weight:bold;">0/20</span></p>
+        
+        <div class="cert-footer">
+            <div style="text-align:left;">Date: <span id="currentDate"></span></div>
+            <div class="signature-line">
+                Mr. Quadri S.O<br>
+                <span style="font-size:0.8rem; font-weight:normal; color:#777;">Lead Tutor</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { t: "Approximation", q: "Round 4,567 to the nearest 100.", o: ["4,500", "4,600", "4,570", "5,000"], a: 1 },
+        { t: "Approximation", q: "Express 0.0456 to 2 decimal places.", o: ["0.04", "0.05", "0.46", "0.046"], a: 1 },
+        { t: "Approximation", q: "How many significant figures are in 0.00405?", o: ["2", "3", "5", "6"], a: 1 },
+        { t: "Approximation", q: "Round 19.99 to the nearest whole number.", o: ["19", "20", "19.9", "21"], a: 1 },
+        { t: "Number Bases", q: "Convert 13₁₀ to base 2.", o: ["1101₂", "1011₂", "1111₂", "1001₂"], a: 0 },
+        { t: "Number Bases", q: "Convert 1011₂ to base 10.", o: ["9", "10", "11", "13"], a: 2 },
+        { t: "Number Bases", q: "Solve 110₂ + 11₂ in base 2.", o: ["1001₂", "111₂", "121₂", "1011₂"], a: 0 },
+        { t: "Number Bases", q: "What digits are used in binary (Base 2)?", o: ["1, 2", "0, 1", "0, 1, 2", "1, 10"], a: 1 },
+        { t: "Addition & Subtraction (Integers)", q: "Calculate: -12 + (-5).", o: ["-7", "-17", "17", "7"], a: 1 },
+        { t: "Addition & Subtraction (Integers)", q: "Solve: 15 - (-8).", o: ["7", "23", "-23", "-7"], a: 1 },
+        { t: "Addition & Subtraction (Integers)", q: "What is the sum of -20 and +15?", o: ["35", "-35", "-5", "5"], a: 2 },
+        { t: "Addition & Subtraction (Integers)", q: "Temp -4°C rose by 10°C. New temp?", o: ["-14°C", "14°C", "6°C", "-6°C"], a: 2 },
+        { t: "Algebraic Processes", q: "If a=3 and b=4, find the value of 2a + b.", o: ["10", "11", "14", "7"], a: 0 },
+        { t: "Algebraic Processes", q: "Simplify: 4x + 5x - 2x.", o: ["11x", "7x", "x", "9x"], a: 1 },
+        { t: "Algebraic Processes", q: "Expand: 2(x + 5).", o: ["2x + 5", "2x + 10", "x + 10", "2x - 10"], a: 1 },
+        { t: "Algebraic Processes", q: "Identify the coefficient of y in 7y - 5.", o: ["7", "-5", "y", "5"], a: 0 },
+        { t: "Simple Equations", q: "Solve for x: x + 7 = 20.", o: ["27", "13", "14", "20"], a: 1 },
+        { t: "Simple Equations", q: "Solve: 2x + 5 = 13.", o: ["4", "9", "18", "8"], a: 0 },
+        { t: "Simple Equations", q: "Solve: 10 - y = 4.", o: ["14", "-6", "6", "4"], a: 2 },
+        { t: "Simple Equations", q: "Solve: x/4 = 5.", o: ["1.25", "9", "20", "1"], a: 2 }
+    ];
+
+    let userAnswers = new Array(questions.length).fill(null);
+    let duration = 15 * 60;
+    const beep = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
+
+    function renderQuiz() {
+        const body = document.getElementById('quiz-body');
+        let currentTopic = "";
+        questions.forEach((item, index) => {
+            if (item.t !== currentTopic) {
+                currentTopic = item.t;
+                const h = document.createElement('div');
+                h.className = 'topic-header';
+                h.innerHTML = `<strong>${currentTopic}</strong>`;
+                body.appendChild(h);
+            }
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `q-card-${index}`;
+            card.innerHTML = `<p><strong>Q${index + 1}.</strong> ${item.q}</p><div class="options-grid">
+                ${item.o.map((opt, i) => `<button class="option-btn" onclick="selectOption(${index}, ${i}, this)">${opt}</button>`).join('')}</div>`;
+            body.appendChild(card);
+        });
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function selectOption(qIdx, oIdx, btn) {
+        userAnswers[qIdx] = oIdx;
+        btn.parentElement.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const percent = (userAnswers.filter(a => a !== null).length / questions.length) * 100;
+        document.getElementById('progressBar').style.width = percent + "%";
+    }
+
+    function gradeQuiz() {
+        const nameInput = document.getElementById('studentName').value;
+        const pEmail = document.getElementById('parentEmail').value;
+        if (!nameInput || !pEmail) { alert("Please enter your name and parent email!"); return; }
+
+        clearInterval(timerInterval);
+        let score = 0;
+        let reportText = `--- JSS1 REVISION REPORT ---%0D%0AStudent: ${nameInput}%0D%0AParent: ${pEmail}%0D%0AScore: `;
+        
+        questions.forEach((item, index) => {
+            const card = document.getElementById(`q-card-${index}`);
+            if (userAnswers[index] === item.a) { score++; card.classList.add('correct'); }
+            else { card.classList.add('wrong'); }
+        });
+
+        reportText += `${score}/20%0D%0A%0D%0ADetails:%0D%0A`;
+        questions.forEach((item, index) => {
+            const ans = userAnswers[index] !== null ? item.o[userAnswers[index]] : "No Answer";
+            reportText += `Q${index+1}: ${ans} (Correct: ${item.o[item.a]})%0D%0A`;
+        });
+
+        window.location.href = `mailto:qualimahtutors@gmail.com?subject=Results: ${nameInput} (${score}/20)&body=${reportText}`;
+
+        if (score >= 10) {
+            document.getElementById('certificate').style.display = 'block';
+            document.getElementById('certNameDisplay').innerText = nameInput;
+            document.getElementById('certScoreDisplay').innerText = `${score} / 20`;
+            if(score === 20) document.getElementById('perfectScoreMsg').style.display = "block";
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    }
+
+    const timerInterval = setInterval(() => {
+        let mins = Math.floor(duration / 60);
+        let secs = duration % 60;
+        document.getElementById('time').innerText = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        if (duration <= 10 && duration > 0) {
+            document.getElementById('timerContainer').classList.add('timer-urgent');
+            beep.play();
+        }
+        if (--duration < 0) gradeQuiz();
+    }, 1000);
+
+    window.onload = renderQuiz;
+</script>
+</body>
+</html>
